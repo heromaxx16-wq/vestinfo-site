@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime
 from urllib.parse import quote
 R=Path(__file__).resolve().parent; OUT=R/"public"
-SITE="https://heromaxx16-wq.github.io/vestinfo-site"
+SITE="https://vestinfo-site.pages.dev"
 E=lambda s:html.escape(s,quote=True)
 LUNI="ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split()
 def data(s):
