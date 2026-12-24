@@ -15,30 +15,41 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.red{background:var(--red);color:#fff}.red:hover{background:#c81c24}
+.btn{--b:var(--card);--h:var(--line);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 26px;font:700 16px/1.2 Archivo,sans-serif;text-decoration:none;border:0;background:none;color:var(--ink);cursor:pointer}
+.btn::before{content:"";position:absolute;inset:0 5px;z-index:-1;border-radius:5px;transform:skewX(-12deg);background:var(--b);transition:background .15s}
+.btn:hover::before{background:var(--h)}.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible{outline:0}.btn:focus-visible::before{outline:3px solid var(--focus,#2f6fed);outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+.red{--b:var(--red);--h:#c81c24;color:#fff}.fbb{--b:#1877f2;--h:#1265d1;color:#fff}.igb{--b:linear-gradient(120deg,#d9521d,#c2246c 50%,#7a2fa3);--h:#c2246c;color:#fff}
+.line::before{box-shadow:inset 0 0 0 1.5px var(--line)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
 .news{padding:clamp(36px,5vw,64px) 0}
 .news h2{font-size:clamp(28px,4vw,44px);font-weight:800;margin-bottom:22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none}
-.card:hover h3{color:var(--red)}.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
-.ct{display:block;padding:16px 18px 20px}.card h3{font-size:19px;line-height:1.25}
-.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--soft);margin-bottom:8px}.meta b{color:var(--red)}
-.all{margin-top:24px;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
-@media(max-width:600px){.home .card{flex-direction:row}.home .card img{flex:0 0 112px;width:112px;min-height:112px;height:auto;aspect-ratio:auto;object-position:70% 50%}.home .ct{padding:12px 14px}.home .card h3{font-size:17px}}
+:root{--rt:light-dark(#c9161f,#ff6b70)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 22px}[hidden]{display:none!important}
+.card{display:flex;flex-direction:column;text-decoration:none}.im{display:block;overflow:hidden;border-radius:8px;background:var(--line);aspect-ratio:16/9;flex:none}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.im img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.37);transform-origin:100% 100%}
+.ct{display:block;padding:14px 0 0}.card h3{font-size:21px;line-height:1.22;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--soft);margin-bottom:8px}.meta b{color:var(--rt)}
+.all{margin-top:30px}
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:26px}.tools input{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;min-height:46px;width:min(100%,300px)}
+#flt{display:flex;flex-wrap:wrap;gap:8px}#flt button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}@media(max-width:600px){#flt{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:4px 16px;width:calc(100% + 32px);scrollbar-width:none}#flt button{flex:none}.tools input{width:100%}}
+#flt button[aria-pressed=true]{background:light-dark(#0f1a33,#f3eee8);color:light-dark(#fff,#0b1326);border-color:transparent}
+@media(max-width:600px){.home .cards{gap:0}.home .card{flex-direction:row;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.home .im{width:118px;aspect-ratio:1}.home .im img{object-position:70% 50%}.home .ct{padding:0}.home .card h3{font-size:18px}}
 .art{padding:clamp(24px,4vw,56px) 0}
 .ag{max-width:760px;margin:0 auto}.ag figure{margin:0 0 24px}.ag figcaption{font-size:13px;color:var(--soft);margin-top:6px}
-.ag img{width:100%;height:auto;border-radius:18px;display:block}
+
+.ag img{width:100%;height:auto;border-radius:8px;display:block}
 .art h1{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.12;margin-bottom:18px}
 .art .txt p{font-size:18px;line-height:1.65;max-width:65ch;margin:0 0 16px}
 .back{display:inline-block;margin-bottom:18px;font-weight:600;padding:8px 0}
-.fbx{background:#1877f2;color:#fff}.shr{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.shr{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
 .fol{border-top:1px solid var(--line);padding-top:20px}.fol p{margin:0 0 12px;font-weight:600}
 </style><meta property="og:title" content="Ceartă pe DJ 571: lucrări la 13% sau în avans?">
 <meta property="og:description" content="Drumul spre Cheile Nerei a ajuns subiect de ceartă politică. Deputatul USR Andrei Plujar susține că modernizarea DJ 571 (Moldova Nouă – Sasca Montană – Ciuchici) era la doar…">
@@ -60,15 +71,17 @@ header .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .logo img{height:44px;width:auto;display:block}
 nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;opacity:.85}nav a:hover{opacity:1}
-header .btn{min-height:42px;padding:0 16px;font-size:15px}
-@media(max-width:760px){nav{display:none}}
+header .btn{min-height:44px;padding:0 20px;font-size:15px;--focus:#fff}header a:focus-visible{outline-color:#fff}
+nav a{padding:10px 0;white-space:nowrap}header .btn{white-space:nowrap}.mm{display:none}
+@media(max-width:760px){.mm{display:inline}.dd,nav a:not(:first-child){display:none}header .wrap{gap:14px}}
+@media(max-width:380px){.logo img{height:36px}}
 </style>
 <header>
  <div class="wrap">
   <a class="logo" href="../index.html#acasa" aria-label="VestInfo, acasă">
    <img src="../img/logo-alb.png" alt="VestInfo">
   </a>
-  <nav><a href="../index.html#stiri">Știri</a><a href="../index.html#despre">Despre</a><a href="../index.html#urmareste">Urmărește-ne</a><a href="../index.html#trimite">Trimite o știre</a></nav>
+  <nav><a href="../stiri/"><span class="dd">Toate știrile</span><span class="mm">Știri</span></a><a href="../index.html#despre">Despre</a><a href="../index.html#urmareste">Urmărește-ne</a><a href="../index.html#trimite">Trimite o știre</a></nav>
   <a class="btn red" href="../index.html#trimite">Dă de veste</a>
  </div>
 </header>
@@ -76,14 +89,13 @@ header .btn{min-height:42px;padding:0 16px;font-size:15px}
 <article class="ag"><figure><img src="../img/stiri/nerei.jpg" alt="Ceartă pe DJ 571: lucrări la 13% sau în avans?" width="1080" height="607"><figcaption>Foto: Tom Shamberger / Unsplash (ilustrativ)</figcaption></figure>
 <div class="txt"><div class="meta"><b>Moldova Nouă</b><time datetime="2026-12-23T15:00:00+02:00">23 decembrie 2026, 15:00</time></div><h1>Ceartă pe DJ 571: lucrări la 13% sau în avans?</h1>
 <p>Drumul spre Cheile Nerei a ajuns subiect de ceartă politică. Deputatul USR Andrei Plujar susține că modernizarea DJ 571 (Moldova Nouă – Sasca Montană – Ciuchici) era la doar 13% la final de octombrie, că din 245,5 milioane de lei bani europeni s-au decontat abia 8,13 milioane și că a sesizat DLAF.</p><p>Consiliul Județean, condus de Silviu Hurduzeu, răspunde că lucrările au început, conform contractului, abia pe 12 februarie 2026, că firma ar fi chiar în avans față de grafic și că cei 51 de milioane de lei în plus sunt o rezervă pentru ajustarea prețurilor.</p><p>Hurduzeu îl acuză pe Plujar de precampanie electorală. Cifrele sunt aceleași, interpretările diferă cu 180 de grade.</p>
-<div class="shr"><a class="btn fbx" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvestinfo-site.pages.dev%2Fstiri%2Fdj-571-cheile-nerei-lucrari-cearta.html">Distribuie pe Facebook</a><a class="btn all" style="margin:0" target="_blank" rel="noopener" href="https://wa.me/?text=Ceart%C4%83%20pe%20DJ%20571%3A%20lucr%C4%83ri%20la%2013%25%20sau%20%C3%AEn%20avans%3F%20https%3A%2F%2Fvestinfo-site.pages.dev%2Fstiri%2Fdj-571-cheile-nerei-lucrari-cearta.html">WhatsApp</a><button class="btn all" style="margin:0" type="button" data-copy>Copiază linkul</button></div>
-<div class="fol"><p>Vrei să afli primul? Urmărește VestInfo.</p><div class="cta" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn red" target="_blank" rel="noopener" href="https://www.facebook.com/VestInfo">Urmărește pe Facebook</a><a class="btn all" style="margin:0" target="_blank" rel="noopener" href="https://www.instagram.com/vestinfo02">Instagram</a></div></div>
+<div class="shr"><a class="btn fbb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvestinfo-site.pages.dev%2Fstiri%2Fdj-571-cheile-nerei-lucrari-cearta.html">Distribuie pe Facebook</a><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=Ceart%C4%83%20pe%20DJ%20571%3A%20lucr%C4%83ri%20la%2013%25%20sau%20%C3%AEn%20avans%3F%20https%3A%2F%2Fvestinfo-site.pages.dev%2Fstiri%2Fdj-571-cheile-nerei-lucrari-cearta.html">WhatsApp</a><button class="btn line" type="button" data-copy>Copiază linkul</button></div>
+<div class="fol"><p>Vrei să afli primul? Urmărește VestInfo.</p><div class="cta" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn red" target="_blank" rel="noopener" href="https://www.facebook.com/VestInfo">Urmărește pe Facebook</a><a class="btn line" target="_blank" rel="noopener" href="https://www.instagram.com/vestinfo02">Instagram</a></div></div>
 </div></article></div></main>
-<section class="news home"><div class="wrap"><h2>Mai multe știri</h2><div class="cards"><a class="card" href="../stiri/primaria-resita-dna-ioan-popa-neaga.html"><img src="../img/stiri/dna.jpg" alt="" loading="lazy" width="1080" height="607">
-<span class="ct"><span class="meta"><b>Reșița</b><time datetime="2026-12-24T18:01:00+02:00">24 decembrie 2026, 18:01</time></span><h3>Anchetă DNA la Primăria Reșița? Ioan Popa neagă tot</h3></span></a><a class="card" href="../stiri/casa-de-pensii-erori-recalculare.html"><img src="../img/stiri/pensii.jpg" alt="" loading="lazy" width="1080" height="607">
-<span class="ct"><span class="meta"><b>Caraș-Severin</b><time datetime="2026-12-24T15:00:00+02:00">24 decembrie 2026, 15:00</time></span><h3>Programul de pensii greșește: unele ies mai mici, altele duble</h3></span></a><a class="card" href="../stiri/expert-cadastral-trimis-in-judecata-evaziune.html"><img src="../img/stiri/cadastru.jpg" alt="" loading="lazy" width="1080" height="607">
-<span class="ct"><span class="meta"><b>Caraș-Severin</b><time datetime="2026-12-24T12:00:00+02:00">24 decembrie 2026, 12:00</time></span><h3>Expert cadastral, acuzat că a ascuns 1.046 de lucrări plătite cash</h3></span></a><a class="card" href="../stiri/drona-politia-de-frontiera-243-de-zile.html"><img src="../img/stiri/drona.jpg" alt="" loading="lazy" width="1080" height="607">
-<span class="ct"><span class="meta"><b>Caraș-Severin</b><time datetime="2026-12-23T18:01:00+02:00">23 decembrie 2026, 18:01</time></span><h3>Drona de la graniță a stat 243 de zile la sol, fără bani de reparație</h3></span></a></div></div></section><!--FOOT--><style>
+<section class="news home"><div class="wrap"><h2>Mai multe știri</h2><div class="cards"><a class="card" data-tag="Reșița" href="../stiri/primaria-resita-dna-ioan-popa-neaga.html"><span class="im"><img src="../img/stiri/dna.jpg" alt="" loading="lazy" width="1080" height="607"></span>
+<span class="ct"><span class="meta"><b>Reșița</b><time datetime="2026-12-24T18:01:00+02:00">24 decembrie 2026, 18:01</time></span><h3>Anchetă DNA la Primăria Reșița? Ioan Popa neagă tot</h3></span></a><a class="card" data-tag="Caraș-Severin" href="../stiri/casa-de-pensii-erori-recalculare.html"><span class="im"><img src="../img/stiri/pensii.jpg" alt="" loading="lazy" width="1080" height="607"></span>
+<span class="ct"><span class="meta"><b>Caraș-Severin</b><time datetime="2026-12-24T15:00:00+02:00">24 decembrie 2026, 15:00</time></span><h3>Programul de pensii greșește: unele ies mai mici, altele duble</h3></span></a><a class="card" data-tag="Caraș-Severin" href="../stiri/expert-cadastral-trimis-in-judecata-evaziune.html"><span class="im"><img src="../img/stiri/cadastru.jpg" alt="" loading="lazy" width="1080" height="607"></span>
+<span class="ct"><span class="meta"><b>Caraș-Severin</b><time datetime="2026-12-24T12:00:00+02:00">24 decembrie 2026, 12:00</time></span><h3>Expert cadastral, acuzat că a ascuns 1.046 de lucrări plătite cash</h3></span></a></div></div></section><!--FOOT--><style>
 footer{background:var(--deep);color:#c9cde0;padding:34px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer b{color:#fff;font:900 18px Archivo,sans-serif}footer b span{color:var(--sun)}
