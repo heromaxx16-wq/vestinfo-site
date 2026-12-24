@@ -22,6 +22,7 @@ a{color:inherit}
 .btn:focus-visible{outline:0}.btn:focus-visible::before{outline:3px solid var(--focus,#2f6fed);outline-offset:3px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
 .red{--b:var(--red);--h:#c81c24;color:#fff}.fbb{--b:#1877f2;--h:#1265d1;color:#fff}.igb{--b:linear-gradient(120deg,#d9521d,#c2246c 50%,#7a2fa3);--h:#c2246c;color:#fff}
+.ttb{--b:#000;--h:#25252b;color:#fff}.ttb::before{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .line::before{box-shadow:inset 0 0 0 1.5px var(--line)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -71,6 +72,7 @@ nav a{padding:10px 0;white-space:nowrap}header .btn{white-space:nowrap}.mm{displ
   <div class="cta">
    <a class="btn fbb" style="--focus:#fff" href="https://www.facebook.com/VestInfo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg>Urmărește pe Facebook</a>
    <a class="btn igb" style="--focus:#fff" href="https://www.instagram.com/vestinfo02" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Urmărește pe Instagram</a>
+   <a class="btn ttb" style="--focus:#fff" href="https://www.tiktok.com/@vestinfo02" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="16.5" r="4"/><path d="M13 16.5V3c.4 3 2.6 5 6 5.2"/></svg>Urmărește pe TikTok</a>
   </div>
  </div>
 </section>
@@ -130,13 +132,13 @@ textarea{min-height:140px;resize:vertical}
 footer{background:var(--deep);color:#c9cde0;padding:34px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer b{color:#fff;font:900 18px Archivo,sans-serif}footer b span{color:var(--sun)}
-footer a{text-decoration:none;margin-left:16px}
+footer a{text-decoration:none;margin-right:18px;display:inline-block;padding:10px 0}
 </style>
 <footer>
  <div class="wrap">
   <img src="img/logo-alb.png" alt="VestInfo" style="height:40px;width:auto">
   <span>Știri din România · © <span id="y"></span> VestInfo</span>
-  <span><a id="fFb" href="https://www.facebook.com/VestInfo" target="_blank" rel="noopener">Facebook</a><a id="fIg" href="https://www.instagram.com/vestinfo02" target="_blank" rel="noopener">Instagram</a></span>
+  <span><a id="fFb" href="https://www.facebook.com/VestInfo" target="_blank" rel="noopener">Facebook</a><a id="fIg" href="https://www.instagram.com/vestinfo02" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@vestinfo02" target="_blank" rel="noopener">TikTok</a></span>
  </div>
 </footer>
 <!--/FOOT-->
