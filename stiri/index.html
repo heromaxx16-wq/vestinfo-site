@@ -22,6 +22,7 @@ a{color:inherit}
 .btn:focus-visible{outline:0}.btn:focus-visible::before{outline:3px solid var(--focus,#2f6fed);outline-offset:3px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
 .red{--b:var(--red);--h:#c81c24;color:#fff}.fbb{--b:#1877f2;--h:#1265d1;color:#fff}.igb{--b:linear-gradient(120deg,#d9521d,#c2246c 50%,#7a2fa3);--h:#c2246c;color:#fff}
+.ttb{--b:#000;--h:#25252b;color:#fff}.ttb::before{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .line::before{box-shadow:inset 0 0 0 1.5px var(--line)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -105,13 +106,13 @@ F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t
 footer{background:var(--deep);color:#c9cde0;padding:34px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer b{color:#fff;font:900 18px Archivo,sans-serif}footer b span{color:var(--sun)}
-footer a{text-decoration:none;margin-left:16px}
+footer a{text-decoration:none;margin-right:18px;display:inline-block;padding:10px 0}
 </style>
 <footer>
  <div class="wrap">
   <img src="../img/logo-alb.png" alt="VestInfo" style="height:40px;width:auto">
   <span>Știri din România · © <span id="y"></span> VestInfo</span>
-  <span><a id="fFb" href="https://www.facebook.com/VestInfo" target="_blank" rel="noopener">Facebook</a><a id="fIg" href="https://www.instagram.com/vestinfo02" target="_blank" rel="noopener">Instagram</a></span>
+  <span><a id="fFb" href="https://www.facebook.com/VestInfo" target="_blank" rel="noopener">Facebook</a><a id="fIg" href="https://www.instagram.com/vestinfo02" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@vestinfo02" target="_blank" rel="noopener">TikTok</a></span>
  </div>
 </footer>
 <script>document.getElementById("y").textContent=new Date().getFullYear();document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent="Link copiat"}catch(e){b.textContent="Copiază din bara de adresă"}})</script></body></html>
