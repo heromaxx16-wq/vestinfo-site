@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vest-info.wasmer.app/sitemap.xml
