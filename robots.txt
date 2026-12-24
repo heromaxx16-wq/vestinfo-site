@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://heromaxx16-wq.github.io/vestinfo-site/sitemap.xml
+Sitemap: https://vestinfo-site.pages.dev/sitemap.xml
